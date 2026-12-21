@@ -1,12 +1,15 @@
-<!-- templates/course/login.html -->
-{% extends 'course/base.html' %}
-{% load static %}
+{% extends "base.html" %}
+{% block title %}Login — EduReview{% endblock %}
+
 {% block content %}
-<link rel="stylesheet" href="{% static 'css/styles.css' %}">
-<h2>Login</h2>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Login</button>
-</form>
+<section class="auth-card card">
+    <h1>Log In</h1>
+    <p class="muted">Access your account to post course reviews and join discussions.</p>
+    <form method="post" class="stacked-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary" type="submit">Log In</button>
+    </form>
+    <p class="muted">Don't have an account? <a href="{% url 'signup' %}">Sign up</a>.</p>
+</section>
 {% endblock %}

@@ -1,12 +1,15 @@
-<!-- templates/course/signup.html -->
-{% extends 'course/base.html' %}
-{% load static %}
+{% extends "base.html" %}
+{% block title %}Sign Up — EduReview{% endblock %}
+
 {% block content %}
-<link rel="stylesheet" href="{% static 'css/styles.css' %}">
-<h2>Sign Up</h2>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Sign Up</button>
-</form>
+<section class="auth-card card">
+    <h1>Create Account</h1>
+    <p class="muted">Join EduReview to rate NPTEL courses and share tips with fellow learners.</p>
+    <form method="post" class="stacked-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary" type="submit">Sign Up</button>
+    </form>
+    <p class="muted">Already have an account? <a href="{% url 'login' %}">Log in</a>.</p>
+</section>
 {% endblock %}
