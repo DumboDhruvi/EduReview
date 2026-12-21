@@ -5,8 +5,8 @@ class Command(BaseCommand):
     help = 'Create some sample subjects'
 
     def handle(self, *args, **kwargs):
-        subjects = ['Mathematics', 'Physics', 'Chemistry', 'dick']
-        
+        subjects = ['Mathematics', 'Physics', 'Chemistry', 'Computer Science']
+
         for subject_name in subjects:
             subject, created = Subject.objects.get_or_create(name=subject_name)
             if created:

@@ -42,7 +42,7 @@ class Discussion(models.Model):
 
     def __str__(self):
         return f"Discussion on {self.course.course_name} by {self.user}"
-    
+
 class Review(models.Model):
     course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name='reviews')
     user = models.ForeignKey(User, on_delete=models.CASCADE)

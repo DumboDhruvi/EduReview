@@ -1,48 +1,92 @@
-from django.core.management.base import BaseCommand
-from course.models import Course, Review, Discussion, Subject
-from django.contrib.auth.models import User
+import os
 from datetime import date, timedelta
 
+from django.contrib.auth.models import User
+from django.core.management.base import BaseCommand
+
+from course.models import Course, Discussion, Institute, Review, Subject
+
+
 class Command(BaseCommand):
-    help = 'Load dummy data into the database'
+    help = "Load sample demo courses, reviews, and discussions into the database"
 
     def handle(self, *args, **kwargs):
-        # Create a user for the reviews and discussions
-        user, created = User.objects.get_or_create(username='johndoe', password='password123')
-
-        # Example of creating a course
-        course = Course.objects.create(
-            course_name='Intro',
-            course_length=30,  # Duration in days
-            course_price=299.99,
-            start_date=date.today(),
-            subject = Subject.objects.get_or_create(name='CS'),
-            end_date=date.today() + timedelta(days=30),
-            exam_date=date.today() + timedelta(days=35),
-            enrollment_end_date=date.today() + timedelta(days=5),
-            exam_registration_end_date=date.today() + timedelta(days=10),
-            ug_pg='UG',
-            core_elective='Core',
-            course_type='FDP',
-            domain='Computer Science',
-            join_link='http://example.com/join',
-            old_course_url='http://example.com/old-course',
-            nptel_url='http://nptel.ac.in/courses/xyz'
+        demo_username = os.environ.get("EDUREVIEW_DEMO_USER", "demo_student")
+        user, created = User.objects.get_or_create(
+            username=demo_username,
+            defaults={"email": f"{demo_username}@example.com"},
         )
+        if created:
+            demo_password = os.environ.get("EDUREVIEW_DEMO_PASSWORD")
+            if demo_password:
+                user.set_password(demo_password)
+            else:
+                user.set_unusable_password()
+            user.save()
 
-        # Create a review for the course
-        Review.objects.create(
-            course=course,
-            user=user,
-            rating=5,
-            comment='Great course for beginners!'
-        )
+        cs_subject, _ = Subject.objects.get_or_create(name="Computer Science")
+        ds_subject, _ = Subject.objects.get_or_create(name="Data Science")
+        iit_m, _ = Institute.objects.get_or_create(name="IIT Madras", defaults={"coordinator": "NPTEL"})
+        iit_b, _ = Institute.objects.get_or_create(name="IIT Bombay", defaults={"coordinator": "NPTEL"})
 
-        # Create a discussion for the course
-        Discussion.objects.create(
-            course=course,
-            user=user.username,  # Using the username directly here
-            content='What are the prerequisites for this course?'
-        )
+        samples = [
+            {
+                "cid": "noc24-cs01",
+                "course_name": "Introduction to Programming in Python",
+                "course_length": "12 weeks",
+                "course_price": 1000.00,
+                "institute": iit_m,
+                "teacher_name": "Prof. Sudarshan Iyengar",
+                "subjects": [cs_subject],
+                "nptel_url": "https://nptel.ac.in/",
+                "rating": 5,
+                "comment": "Clear explanations and great weekly assignments for beginners.",
+                "discussion": "Are the weekly programming assignments auto-graded?",
+            },
+            {
+                "cid": "noc24-ds02",
+                "course_name": "Foundations of Machine Learning",
+                "course_length": "8 weeks",
+                "course_price": 1000.00,
+                "institute": iit_b,
+                "teacher_name": "Prof. Sunita Sarawagi",
+                "subjects": [cs_subject, ds_subject],
+                "nptel_url": "https://nptel.ac.in/",
+                "rating": 4,
+                "comment": "Strong mathematical intuition behind core ML algorithms.",
+                "discussion": "Linear algebra basics are very helpful before starting week 2.",
+            },
+        ]
 
-        self.stdout.write(self.style.SUCCESS('Dummy data loaded successfully!'))
+        created_count = 0
+        for item in samples:
+            course, was_created = Course.objects.get_or_create(
+                course_name=item["course_name"],
+                defaults={
+                    "cid": item["cid"],
+                    "course_length": item["course_length"],
+                    "course_price": item["course_price"],
+                    "institute": item["institute"],
+                    "teacher_name": item["teacher_name"],
+                    "start_date": date.today(),
+                    "end_date": date.today() + timedelta(days=56),
+                    "exam_date": date.today() + timedelta(days=70),
+                    "nptel_url": item["nptel_url"],
+                },
+            )
+            if was_created:
+                course.subjects.set(item["subjects"])
+                Review.objects.create(
+                    course=course,
+                    user=user,
+                    rating=item["rating"],
+                    comment=item["comment"],
+                )
+                Discussion.objects.create(
+                    course=course,
+                    user=user.username,
+                    content=item["discussion"],
+                )
+                created_count += 1
+
+        self.stdout.write(self.style.SUCCESS(f"Sample data loaded ({created_count} new course(s) created)."))
