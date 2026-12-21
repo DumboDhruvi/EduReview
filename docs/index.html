@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduReview — NPTEL Course Review Platform</title>
+  <meta name="description" content="A Django web platform for discovering, rating, and discussing NPTEL and university courses." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 2.75rem 2rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+    h1 { margin: 0 0 0.6rem; font-size: clamp(2rem, 5vw, 2.8rem); }
+    .lead { margin: 0 0 1.4rem; color: #dbeafe; max-width: 62ch; font-size: 1.05rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .btn.primary { background: #fff; color: #1e3a8a; border-color: #fff; }
+    section { margin-top: 2.25rem; }
+    h2 { font-size: 1.35rem; margin-bottom: 0.85rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+    .card h3 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--primary); }
+    .card p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1.1rem;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    a { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">v1.0.0 · Django 5.1 · MIT License</div>
+      <h1>EduReview</h1>
+      <p class="lead">
+        A community-driven Django platform for discovering, rating, and discussing NPTEL and university courses—built with SQLite, Excel import tooling, and full offline test coverage.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/DumboDhruvi/EduReview">View on GitHub</a>
+        <a class="btn" href="https://github.com/DumboDhruvi/EduReview/releases">Releases</a>
+        <a class="btn" href="https://github.com/DumboDhruvi/EduReview/blob/master/CHANGELOG.md">Changelog</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Features</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Multi-Mode Search</h3>
+          <p>Filter NPTEL courses by title, subject tags, or offering institution with live average ratings.</p>
+        </div>
+        <div class="card">
+          <h3>Reviews &amp; Discussions</h3>
+          <p>Authenticated students can post 1–5 star ratings, written reviews, and course discussion comments.</p>
+        </div>
+        <div class="card">
+          <h3>Excel &amp; Demo Importers</h3>
+          <p>Seed sample data with <code>manage.py ld</code> or import spreadsheets with <code>manage.py load_data</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Zero-Config Local Run</h3>
+          <p>SQLite backend and environment-driven settings make local setup and CI testing fast and reliable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Quickstart</h2>
+      <pre><code>git clone https://github.com/DumboDhruvi/EduReview.git
+cd EduReview
+pip install -r requirements.txt
+
+python manage.py migrate
+python manage.py ld
+python manage.py runserver</code></pre>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 DumboDhruvi · MIT License</span>
+      <span><a href="https://github.com/DumboDhruvi/EduReview">github.com/DumboDhruvi/EduReview</a></span>
+    </footer>
+  </div>
+</body>
+</html>
